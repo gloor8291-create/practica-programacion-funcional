@@ -1,10 +1,3 @@
-"""
-Verifica las restricciones obligatorias de la práctica:
-  1. No usar las palabras reservadas de bucle (ni en comprensiones).
-  2. No modificar las estructuras originales.
-También está escrito sin bucles, con map, filter y reduce.
-"""
-
 import io
 import tokenize
 from functools import reduce
@@ -21,8 +14,6 @@ def tokens_de(ruta: str) -> tuple:
 
 
 def prohibidos_en(ruta: str) -> tuple:
-    """Devuelve (ruta, línea, palabra) de cada bucle encontrado en el código
-    (no cuenta comentarios ni textos)."""
     es_bucle = lambda t: t.type == tokenize.NAME and t.string in PROHIBIDAS
     return tuple(map(lambda t: (ruta, t.start[0], t.string), filter(es_bucle, tokens_de(ruta))))
 
