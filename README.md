@@ -22,4 +22,8 @@ modifican las estructuras originales.
 ```bash
 python calificaciones.py
 python -m unittest -v test_calificaciones
+python verificar_restricciones.py
 ```
+
+`verificar_restricciones.py` revisa el código con el analizador léxico de Python
+(`tokenize`) y confirma que no hay bucles y que los datos originales no cambian.
